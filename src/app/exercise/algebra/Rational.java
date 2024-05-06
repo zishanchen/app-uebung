@@ -37,8 +37,8 @@ public class Rational extends BasisFraction {
      * @return ggt der groesste gemeinsamer Teiler von n und d
      */
     public static long gcd (long a, long b) {
-        if (a == 0) {return b;}
-        return gcd(b%a, a);
+        if (b == 0) {return a;}
+        return gcd(b, a % b);
     }
 
     public long getN() {
@@ -59,7 +59,7 @@ public class Rational extends BasisFraction {
     }
 
     public String toString() {
-        if (getD() == 1) {return "1";}
+        if (getD() == 1) {return String.valueOf(getN());}
         return (Long.toString(getN()) + "/" + Long.toString(getD()));
     }
 

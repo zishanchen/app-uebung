@@ -46,9 +46,9 @@ public class RationalTesting {
         System.out.println(a.toString() + " - numerator: " + a.getN() + "; " + a.toString() + " - denominator: " + a.getD());
     }
     public static void main (String [] args) {
-        Rational a = new Rational (3, 4);
+        Rational a = new Rational (1, 2);
         Rational b = new Rational (1, 3);
-        Rational c = new Rational (9, 12);
+        Rational c = new Rational (4, 8);
         addTest(a, b);
         subTest(a, b);
         mulTest(a, b);
