@@ -23,8 +23,8 @@ public class Rational extends BasisFraction {
      */
     public void setND(long n, long d) {
         long ggt = Rational.gcd(n, d);
-        long N = n/ggt;
-        long D = d/ggt;
+        N = n/ggt;
+        D = d/ggt;
         if (D < 0) {
             D = -D;
             N = -N;
@@ -36,9 +36,9 @@ public class Rational extends BasisFraction {
      * @param d long
      * @return ggt der groesste gemeinsamer Teiler von n und d
      */
-    public static long gcd (long n, long d) {
-        if (d == 0) {return n;}
-        return gcd(d, n%d);
+    public static long gcd (long a, long b) {
+        if (a == 0) {return b;}
+        return gcd(b%a, a);
     }
 
     public long getN() {
@@ -48,14 +48,14 @@ public class Rational extends BasisFraction {
     public long getD() {
         return D;
     }
-    public Fractional negation() {
-        return new Rational(-getN(), -getD());
+    public Rational negation() {
+        return new Rational(-N, D);
     }
-    public Fractional reciprocal() {
-        return new Rational(getD(), getN());
+    public Rational reciprocal() {
+        return new Rational(D, N);
     }
-    public Fractional clone() {
-        return new Rational(getN(), getD());
+    public Rational clone() {
+        return new Rational(N,D);
     }
 
     public String toString() {
