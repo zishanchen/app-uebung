@@ -7,9 +7,9 @@ package app.exercise.algebra;
  */
 public class Rational extends BasisFraction {
     /** numerator */
-    private long N;
+    public long N;
     /**denominator */
-    private long D;
+    public long D;
     /**Konstruktor zur Initialisierung*/
     public Rational(long n, long d) {
         setND(n, d);
