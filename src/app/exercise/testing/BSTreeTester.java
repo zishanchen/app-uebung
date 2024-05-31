@@ -6,7 +6,7 @@ import java.util.InputMismatchException;
 import java.util.Iterator;
 import app.exercise.adt.BSTree;
 import app.exercise.algebra.CompRational;
-import app.exercise.testing.RedBlackTreeDrawer;
+import app.exercise.visualtree.RedBlackTreeDrawer;
 
 public class BSTreeTester {
     public static void main(String [] args) throws IOException {
