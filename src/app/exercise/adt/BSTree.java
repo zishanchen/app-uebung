@@ -107,7 +107,7 @@ public class BSTree<T extends Comparable<T>> extends AbstractCollection {
         }
         current.setValue(nearestNext.getValue());
         if(nearestNext.getRight() == null) {
-            replaceWithNull(previous, true);
+            replaceWithNull(previous, replaceLeft);
         } else {
             replaceWithOnlyChild(previous, replaceLeft, nearestNext.getRight());
         }

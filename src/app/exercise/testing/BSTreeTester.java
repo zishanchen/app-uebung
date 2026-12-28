@@ -40,7 +40,7 @@ public class BSTreeTester {
         }
         Object[] content = first.toArray();
         System.out.println("Contents of the first tree: ");
-        for(int i = 0; i < rational.length; i++) {
+        for(int i = 0; i < content.length; i++) {
             System.out.println(content[i]);
         }
 

@@ -1,31 +1,22 @@
 class PolynomialGF2 {
     final int n;
     private boolean [] koe;
-    final PolynomialGF2 ZERO = null;
-//    final PolynomialGF2 ONE = new PolynomialGF2(new boolean [] {true});
+    static final PolynomialGF2 ZERO = new PolynomialGF2(new boolean [] {});       //Nullpolynom: keine Koeffizienten
+    static final PolynomialGF2 ONE = new PolynomialGF2(new boolean [] {true});
 
 /*    PolynomialGF2 (){
         this = ONE;
     } Was soll der Rückgabewert von Default-Konstruktor sein???*/
 
     PolynomialGF2 (boolean[] ko) {
-        koe = ko;
-        n = ko.length;
-    }
-
-/*    PolynomialGF2 (boolean[] ko) {
         koe = trim(ko);
         n = koe.length;
-    } trim-Methode funktioniert nicht */ 
+    }
 
     private boolean [] trim (boolean[] ko) {
         int len = ko.length;
-        if (len == 1) {
-            if (ko[0] == true) {
-                return ko;
-            } else {
-                return null;
-            }
+        if (len == 0) {         //Nullpolynom
+            return ko;
         }
         if (ko[len-1] == false) {       //wenn das letzte Element des Felds false ist
             boolean [] real = new boolean [len-1];      //löschen wir dieses Element bzw, koipieren wir nur die ersten len-1 Elemente
@@ -58,8 +49,8 @@ class PolynomialGF2 {
         }
     }
 
-    boolean isOne () {      //mein Eins-Polynom funktioniert nicht: um einen Komplifehler zu vermeiden, benutze ich hier ZERO
-        if (this.euqals(ZERO)) {
+    boolean isOne () {
+        if (this.euqals(ONE)) {
             return true;
         } else {
             return false;
@@ -87,38 +78,22 @@ class PolynomialGF2 {
     }
 
     public String toString() {
-        if (this.koe.length == 1) {
-            return "1";
-        } else if (this.koe.length == 2) {
-            if (this.koe[0] == false) {
-                return "x";
-            } else {
-                return "x + 1";
-            }
-        } else if (this.koe.length == 3) {
-            String s = "x^2";
-            if (this.koe[1] == true) {
-                s += " + x";
-            }
-            if (this.koe[0] == true) {
-                s += " + 1";
-            }
-            return s;
-        } else {
-            String s = "x^"+ (this.koe.length-1);       //zuerst x mit höchstem Grad
-            for (int i = (this.koe.length-2); i > 1; i--) {
-                if (this.koe[i] == true) {
-                    s += "+ x^"+i+" ";
+        String s = "";
+        for (int i = this.koe.length-1; i >= 0; i--) {      //vom höchsten Grad abwärts
+            if (this.koe[i] == true) {
+                if (!s.isEmpty()) {
+                    s += " + ";
+                }
+                if (i == 0) {
+                    s += "1";
+                } else if (i == 1) {
+                    s += "x";
+                } else {
+                    s += "x^" + i;
                 }
             }
-            if (this.koe[1] == true) {      //am Ende betrachten wir x und 1 (Schreibweise unterschiedlich)
-                s += "+ x";
-            }
-            if (this.koe[0] == true) {
-                s += " + 1";
-            }
-            return s;
         }
+        return s.isEmpty() ? "0" : s;
     }
 
     public int hashCode() {
@@ -156,8 +131,8 @@ class PolynomialGF2 {
                     neu[i] = true;
                 }
             }
-            for (int i = lenb; i < lena; i++) {     //die restlichen Werte: true, da in dem anderen sind sie immer false (kein Wert vorhaden)
-                neu[i] = true;
+            for (int i = lenb; i < lena; i++) {     //die restlichen Werte übernehmen, da sie in dem anderen immer false sind (kein Wert vorhanden)
+                neu[i] = this.koe[i];
             }
             return new PolynomialGF2 (neu);
         } else {
@@ -170,7 +145,7 @@ class PolynomialGF2 {
                 }
             }
             for (int i = lena; i < lenb; i++) {
-                neu[i] = true;
+                neu[i] = pn.koe[i];
             }
             return new PolynomialGF2 (neu);            
         }
@@ -181,7 +156,7 @@ class PolynomialGF2 {
         int lenb = pn.koe.length;
         boolean [] neu = new boolean [lena+lenb];       //Grad des neuen Polynoms: zum Beispel x^2*x^3 = x^5
         PolynomialGF2 ergebnis = new PolynomialGF2(neu);
-        if (lena > lenb) {              //Beispiel: x^2 * (x+1) ({false, false, true} * {true, true})
+        if (lena >= lenb) {              //Beispiel: x^2 * (x+1) ({false, false, true} * {true, true})
             for (int i = 0; i < lena; i++) {
                 if (this.koe[i] == true) {
                     ergebnis = ergebnis.addition(pn.shift(i));      //{false, false, false, false, false} + {false, true, true}
@@ -197,6 +172,9 @@ class PolynomialGF2 {
     public PolynomialGF2 mod (PolynomialGF2 pn) {
         int lena = this.koe.length;
         int lenb = pn.koe.length;
+        if (lenb == 0) {
+            throw new ArithmeticException("Division durch das Nullpolynom");
+        }
         if (lena < lenb) {          //zum Beispiel: x mod x^3+x+1 --> x
             return this;
         } else {
@@ -219,7 +197,7 @@ class PolynomialGF2 {
     }
 
     public int degree () {
-        return this.koe.length;
+        return this.koe.length-1;       //Nullpolynom: -1
 
     } 
 
